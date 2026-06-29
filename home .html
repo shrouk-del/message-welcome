@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            background: linear-gradient(135deg, #b7bac7 50%, #616374 75%);
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+
+
+        }
+
+        h1 {
+            color: rgb(14, 14, 49);
+            text-align: center;
+        }
+
+        h2 {
+            color: rgb(173, 173, 206);
+            text-align: center;
+        }
+
+        .form_action {
+
+            background: linear-gradient(135deg, #61749c 50%, #1d2353 75%);
+            padding: 15px;
+            width: 700px;
+            border-radius: 20px;
+
+
+        }
+
+        .containe {
+            display: flex;
+            padding: 10px;
+            justify-content: center;
+            align-items: center;
+
+
+        }
+
+        .containe input {
+            cursor: pointer;
+            font-size: 20px;
+            height: 36px;
+            width: 70%;
+            border-radius: 10px;
+            text-align: right;
+            background: rgb(23, 23, 70);
+            color: rgb(37, 67, 145);
+            border: none;
+            transition: all 0.3s ease;
+
+        }
+
+        .containe input:hover {
+            transform: scale(1.05);
+            border-color: bisque;
+        }
+
+        button {
+            border-radius: 10px;
+            background: rgb(106, 124, 204);
+            font-size: 20px;
+            width: 300px;
+            height: 30px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            border-color: rgb(149, 224, 199);
+            box-shadow: 0 15px 15px rgba(148, 200, 235, 0.5);
+        }
+
+        .output_section {
+            display: none;
+            cursor: pointer;
+            background: rgb(23, 23, 70);
+            height: 40px;
+            width: 650px;
+            color: beige;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 40px;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+
+        }
+
+        .output_section:hover {
+            transform: scale(1.05);
+            border-color: rgb(71, 143, 173);
+            box-shadow: 0 0 10px rgba(115, 162, 194, 0.5);
+        }
+        .show { display: flex !important; }
+    </style>
+</head>
+
+<body>
+
+
+    
+        <form id="userForm">
+        <h1>Massage welcome</h1>
+        <div class="form_action">
+            <h2>ادخل بياناتك</h2>
+            <div class="containe">
+                <input type="name" id="name" placeholder="اسمك">
+            </div>
+            <div class="containe">
+                <input type="age" id="age" placeholder="سنك">
+            </div>
+            <div class="containe">
+                <input type="name" id="hobby" placeholder="هوايتك">
+            </div>
+            <div class="containe">
+                <button type="submit">اعرض الرساله</button>
+            </div>
+
+
+        </div>
+        <div class="output_section" id="output">
+            <div id="outputcontant"></div>
+        </div>
+        </form>
+    
+
+    <script>
+        document.getElementById("userForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const age = document.getElementById("age").value.trim();
+            const hobby = document.getElementById("hobby").value.trim();
+
+            if (!name || !age || !hobby) {
+                showError("املا جميع الحقول");
+                return;
+            }
+            const message =  `أهلاً يا ${name}! عمرك ${age} سنة، وهوايتك المفضلة هي ${hobby}.`;
+            showOutput(message);
+        });
+        function showOutput(message){
+            const output = document.getElementById("output");
+            output.querySelector("#outputcontant").textContent = message;
+            output.classList.add("show");
+        }
+
+    </script>
+
+
+</body>
+
+</html>
